@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Projets — Maxence Da Silva</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="projets.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body class="projets-page">
+
+  <div class="projets-layout">
+
+    <!-- ── COLONNE GAUCHE ─────────────────────────────── -->
+    <aside class="projets-sidebar">
+      <a href="index.html" class="back-link" aria-label="Retour au portfolio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M19 12H5M5 12l7-7M5 12l7 7"/></svg>
+        Retour
+      </a>
+
+      <div class="sidebar-header">
+        <p class="label">Mes projets</p>
+        <p class="sidebar-sub">Mes réalisations d'études et projets personnels.</p>
+      </div>
+    </aside>
+
+    <!-- ── GRILLE DE PROJETS ───────────────────────────── -->
+    <main class="projets-grid" role="main">
+
+      <!--
+        ✏️ COMMENT AJOUTER UN PROJET :
+        Copie-colle un bloc <article> ci-dessous et modifie :
+          - href        → lien GitHub du projet
+          - .proj-name  → nom du projet
+          - .proj-desc  → description courte (optionnel)
+          - .lang-dot   → couleur du point de langage (ex: #f1e05a = JS, #3572A5 = Python, #555555 = C)
+          - .lang-name  → nom du langage
+          - .proj-stars → nombre d'étoiles
+          - .proj-forks → nombre de forks
+          - .lang-tag   → badge du langage (même nom)
+      -->
+
+      <!-- ── Projet 1 ── -->
+      <article class="proj-card">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="proj-card-link" aria-label="Voir le projet">
+          <div class="proj-card-header">
+            <span class="proj-name">Nom du projet</span>
+            <svg class="proj-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </div>
+          <p class="proj-type">Projet GitHub</p>
+          <p class="proj-desc">Description courte du projet.</p>
+          <div class="proj-meta">
+            <span class="proj-lang">
+              <span class="lang-dot" style="background:#555555"></span>
+              <span class="lang-name">C</span>
+            </span>
+            <span class="proj-stars">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              0
+            </span>
+            <span class="proj-forks">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4m0 0l-4 4m4-4l4 4"/></svg>
+              0
+            </span>
+          </div>
+          <span class="lang-tag">C</span>
+        </a>
+      </article>
+
+      <!-- ── Projet 2 ── -->
+      <article class="proj-card">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="proj-card-link" aria-label="Voir le projet">
+          <div class="proj-card-header">
+            <span class="proj-name">Nom du projet</span>
+            <svg class="proj-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </div>
+          <p class="proj-type">Projet GitHub</p>
+          <p class="proj-desc">Description courte du projet.</p>
+          <div class="proj-meta">
+            <span class="proj-lang">
+              <span class="lang-dot" style="background:#f1e05a"></span>
+              <span class="lang-name">JavaScript</span>
+            </span>
+            <span class="proj-stars">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              0
+            </span>
+            <span class="proj-forks">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4m0 0l-4 4m4-4l4 4"/></svg>
+              0
+            </span>
+          </div>
+          <span class="lang-tag">JavaScript</span>
+        </a>
+      </article>
+
+      <!-- ── Projet 3 ── -->
+      <article class="proj-card">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="proj-card-link" aria-label="Voir le projet">
+          <div class="proj-card-header">
+            <span class="proj-name">Nom du projet</span>
+            <svg class="proj-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </div>
+          <p class="proj-type">Projet GitHub</p>
+          <p class="proj-desc">Description courte du projet.</p>
+          <div class="proj-meta">
+            <span class="proj-lang">
+              <span class="lang-dot" style="background:#3572A5"></span>
+              <span class="lang-name">Python</span>
+            </span>
+            <span class="proj-stars">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              0
+            </span>
+            <span class="proj-forks">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4m0 0l-4 4m4-4l4 4"/></svg>
+              0
+            </span>
+          </div>
+          <span class="lang-tag">Python</span>
+        </a>
+      </article>
+
+      <!-- ── Projet 4 ── -->
+      <article class="proj-card">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="proj-card-link" aria-label="Voir le projet">
+          <div class="proj-card-header">
+            <span class="proj-name">Nom du projet</span>
+            <svg class="proj-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </div>
+          <p class="proj-type">Projet GitHub</p>
+          <p class="proj-desc">Description courte du projet.</p>
+          <div class="proj-meta">
+            <span class="proj-lang">
+              <span class="lang-dot" style="background:#e34c26"></span>
+              <span class="lang-name">HTML</span>
+            </span>
+            <span class="proj-stars">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              0
+            </span>
+            <span class="proj-forks">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4m0 0l-4 4m4-4l4 4"/></svg>
+              0
+            </span>
+          </div>
+          <span class="lang-tag">HTML</span>
+        </a>
+      </article>
+
+      <!-- ── Projet 5 ── -->
+      <article class="proj-card">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="proj-card-link" aria-label="Voir le projet">
+          <div class="proj-card-header">
+            <span class="proj-name">Nom du projet</span>
+            <svg class="proj-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </div>
+          <p class="proj-type">Projet GitHub</p>
+          <p class="proj-desc">Description courte du projet.</p>
+          <div class="proj-meta">
+            <span class="proj-lang">
+              <span class="lang-dot" style="background:#dea584"></span>
+              <span class="lang-name">Rust</span>
+            </span>
+            <span class="proj-stars">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              0
+            </span>
+            <span class="proj-forks">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4m0 0l-4 4m4-4l4 4"/></svg>
+              0
+            </span>
+          </div>
+          <span class="lang-tag">Rust</span>
+        </a>
+      </article>
+
+      <!-- ── Projet 6 ── -->
+      <article class="proj-card">
+        <a href="#" target="_blank" rel="noopener noreferrer" class="proj-card-link" aria-label="Voir le projet">
+          <div class="proj-card-header">
+            <span class="proj-name">Nom du projet</span>
+            <svg class="proj-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+          </div>
+          <p class="proj-type">Projet GitHub</p>
+          <p class="proj-desc">Description courte du projet.</p>
+          <div class="proj-meta">
+            <span class="proj-lang">
+              <span class="lang-dot" style="background:#555555"></span>
+              <span class="lang-name">C</span>
+            </span>
+            <span class="proj-stars">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+              0
+            </span>
+            <span class="proj-forks">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v4m0 0l-4 4m4-4l4 4"/></svg>
+              0
+            </span>
+          </div>
+          <span class="lang-tag">C</span>
+        </a>
+      </article>
+
+    </main>
+  </div>
+
+</body>
+</html>

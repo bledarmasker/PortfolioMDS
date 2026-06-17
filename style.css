@@ -1,0 +1,758 @@
+/* ════════════════════════════════════════════════════════
+   PORTFOLIO BENTO — style.css
+   Thème sombre · Glassmorphism · Grille Bento
+   ════════════════════════════════════════════════════════ */
+
+/* ── 0. Background paths SVG ────────────────────────── */
+#bg-paths {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 0;
+  overflow: visible;
+}
+
+/* Ensure page content sits above the background */
+.bento-grid,
+.floating-nav,
+.contact-main,
+.projets-layout,
+.about-main {
+  position: relative;
+  z-index: 1;
+}
+
+/* ── 1. Tokens de design ─────────────────────────────── */
+:root {
+  /* Couleurs */
+  --bg-base:        #0d0f1a;       /* fond principal */
+  --bg-card:        rgba(255, 255, 255, 0.04);  /* verre dépoli */
+  --bg-card-hover:  rgba(255, 255, 255, 0.07);
+  --border-color:   rgba(255, 255, 255, 0.08);
+  --border-hover:   rgba(255, 255, 255, 0.16);
+
+  /* Textes */
+  --text-primary:   #f0f2ff;
+  --text-secondary: rgba(240, 242, 255, 0.50);
+  --text-muted:     rgba(240, 242, 255, 0.30);
+
+  /* Accent */
+  --accent:         #10b981;       /* vert émeraude pour le statut */
+  --accent-glow:    rgba(16, 185, 129, 0.35);
+
+  /* Dégradé de fond radial (violet-bleu profond) */
+  --gradient-bg:
+    radial-gradient(ellipse 80% 60% at 20% 10%, rgba(88, 28, 235, 0.18) 0%, transparent 60%),
+    radial-gradient(ellipse 60% 50% at 80% 80%, rgba(30, 64, 175, 0.15) 0%, transparent 55%),
+    var(--bg-base);
+
+  /* Typographie */
+  --font:           'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Rayons */
+  --radius-card:    20px;
+  --radius-sm:      10px;
+  --radius-xs:      6px;
+
+  /* Flou verre */
+  --blur:           blur(12px);
+
+  /* Espacement */
+  --gap:            14px;
+  --pad-card:       28px;
+
+  /* Transitions */
+  --ease:           cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --duration:       220ms;
+}
+
+/* ── 2. Reset & base ──────────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font);
+  background: var(--gradient-bg);
+  background-attachment: fixed;
+  color: var(--text-primary);
+  min-height: 100dvh;
+  /* Réserve de l'espace pour la navbar flottante */
+  padding: 24px 24px 120px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+ul, ol { list-style: none; }
+
+/* Respect de l'accessibilité — pas d'animation si préférée */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── 3. Grille Bento ──────────────────────────────────── */
+.bento-grid {
+  display: grid;
+  max-width: 1100px;
+  margin: 0 auto;
+  gap: var(--gap);
+
+  /* Disposition desktop 2 colonnes égales */
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: auto;
+
+  /* Attribution des zones */
+  grid-template-areas:
+    "hero   status"
+    "project github"
+    "blog   stats"
+    "about  about";
+}
+
+/* ── 4. Style de base d'une carte ────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  padding: var(--pad-card);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  cursor: default;
+  transition:
+    background var(--duration) var(--ease),
+    border-color var(--duration) var(--ease),
+    transform var(--duration) var(--ease);
+}
+
+.card:hover {
+  background: var(--bg-card-hover);
+  border-color: var(--border-hover);
+  transform: translateY(-2px);
+}
+
+/* ── 5. Label de section ─────────────────────────────── */
+.label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+/* ── 6. Titres et textes communs ─────────────────────── */
+.card-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.card-sub {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.card-body {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.7;
+}
+
+/* Lien fléché réutilisable */
+.card-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+  margin-top: auto;
+  transition: color var(--duration) var(--ease), gap var(--duration) var(--ease);
+  cursor: pointer;
+}
+
+.card-link:hover {
+  color: var(--text-primary);
+  gap: 10px;
+}
+
+.card-link svg {
+  flex-shrink: 0;
+  transition: transform var(--duration) var(--ease);
+}
+
+.card-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* ── 7. Carte Hero ───────────────────────────────────── */
+.card--hero {
+  grid-area: hero;
+  min-height: 240px;
+  /* Dégradé subtil en arrière-plan de la carte */
+  background:
+    radial-gradient(ellipse 70% 80% at 80% 50%, rgba(99, 60, 220, 0.12) 0%, transparent 65%),
+    var(--bg-card);
+}
+
+/* Filigrane géant des initiales */
+.card__watermark {
+  position: absolute;
+  right: -10px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: clamp(80px, 12vw, 130px);
+  font-weight: 900;
+  color: rgba(255, 255, 255, 0.04);
+  letter-spacing: -4px;
+  pointer-events: none;
+  user-select: none;
+  line-height: 1;
+}
+
+.hero-name {
+  font-size: clamp(1.6rem, 3.5vw, 2.6rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+  margin-top: 6px;
+  color: var(--text-primary);
+}
+
+.hero-tagline {
+  font-size: clamp(0.85rem, 1.8vw, 1.1rem);
+  font-weight: 300;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.hero-meta {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+/* ── 8. Carte Statut ─────────────────────────────────── */
+.card--status {
+  grid-area: status;
+}
+
+.status-badge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Point de disponibilité animé */
+.status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 0 var(--accent-glow);
+  animation: pulse 2.4s ease-in-out infinite;
+  flex-shrink: 0;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0   var(--accent-glow); }
+  50%       { box-shadow: 0 0 0 8px transparent; }
+}
+
+.card--status .card-title {
+  font-size: 1.5rem;
+  margin-top: 16px;
+}
+
+/* ── 9. Carte Projet en cours ────────────────────────── */
+.card--project {
+  grid-area: project;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tech-tag {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--text-secondary);
+  letter-spacing: 0;
+  transition: background var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+
+.tech-tag:hover {
+  background: rgba(255, 255, 255, 0.14);
+  color: var(--text-primary);
+}
+
+/* ── 10. Carte GitHub ─────────────────────────────────── */
+.card--github {
+  grid-area: github;
+}
+
+.github-profile {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  margin-top: 8px;
+  cursor: pointer;
+  transition:
+    background var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+}
+
+.github-profile:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--border-hover);
+}
+
+.github-avatar {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-xs);
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #fff;
+  flex-shrink: 0;
+  letter-spacing: 0;
+}
+
+.github-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.github-name {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.github-sub {
+  font-size: 0.75rem;
+  color: var(--text-muted);
+}
+
+.github-icon {
+  width: 20px;
+  height: 20px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: color var(--duration) var(--ease);
+}
+
+.github-profile:hover .github-icon {
+  color: var(--text-primary);
+}
+
+/* ── 11. Carte Blog ───────────────────────────────────── */
+.card--blog {
+  grid-area: blog;
+}
+
+/* ── 12. Carte Stats ──────────────────────────────────── */
+.card--stats {
+  grid-area: stats;
+}
+
+.stats-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.stat-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.stat-value {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  min-width: 52px;
+}
+
+.stat-label {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+/* ── 13. Carte À propos ──────────────────────────────── */
+.card--about {
+  grid-area: about;
+}
+
+/* ── 14. Barre de navigation flottante ───────────────── */
+.floating-nav {
+  position: fixed;
+  bottom: 28px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  gap: 4px;
+
+  background: rgba(13, 15, 26, 0.75);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--border-color);
+  border-radius: 999px;
+  padding: 8px 12px;
+
+  /* Empêche la barre de dépasser sur mobile */
+  max-width: calc(100vw - 32px);
+}
+
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition:
+    background var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.nav-item svg {
+  width: 20px;
+  height: 20px;
+  pointer-events: none;
+}
+
+.nav-item:hover {
+  background: rgba(255, 255, 255, 0.08);
+  color: var(--text-primary);
+}
+
+/* État actif de l'icône Home */
+.nav-item--active {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--text-primary);
+  box-shadow: 0 0 0 1px var(--border-hover);
+}
+
+/* Séparateur entre nav et langue */
+.floating-nav::before {
+  content: '';
+  display: block;
+  width: 1px;
+  height: 24px;
+  background: var(--border-color);
+  margin: 0 6px;
+}
+
+/* Sélecteur de langue */
+.lang-switcher {
+  display: flex;
+  gap: 2px;
+}
+
+.lang-btn {
+  font-family: var(--font);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  border-radius: var(--radius-xs);
+  padding: 4px 8px;
+  cursor: pointer;
+  transition:
+    background var(--duration) var(--ease),
+    color var(--duration) var(--ease);
+}
+
+.lang-btn:hover {
+  background: rgba(255, 255, 255, 0.07);
+  color: var(--text-primary);
+}
+
+.lang-btn--active {
+  background: rgba(255, 255, 255, 0.10);
+  color: var(--text-primary);
+}
+
+/* ── 15. Section Contact ─────────────────────────────── */
+.contact-section {
+  max-width: 1100px;
+  margin: var(--gap) auto 0;
+  padding: 48px var(--pad-card) 56px;
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  backdrop-filter: var(--blur);
+  -webkit-backdrop-filter: var(--blur);
+}
+
+.contact-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+}
+
+.contact-heading {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+  color: var(--text-primary);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+}
+
+.contact-card {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  cursor: pointer;
+  transition:
+    background var(--duration) var(--ease),
+    border-color var(--duration) var(--ease);
+  text-decoration: none;
+  color: inherit;
+}
+
+.contact-card:hover {
+  background: rgba(255, 255, 255, 0.09);
+  border-color: var(--border-hover);
+}
+
+.contact-card--static {
+  cursor: default;
+}
+
+.contact-card--static:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: var(--border-color);
+}
+
+.contact-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--radius-xs);
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid var(--border-color);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: var(--text-secondary);
+}
+
+.contact-icon svg {
+  width: 20px;
+  height: 20px;
+}
+
+.contact-icon--linkedin {
+  background: rgba(10, 102, 194, 0.18);
+  border-color: rgba(10, 102, 194, 0.3);
+  color: #5b9fd4;
+}
+
+.contact-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 0;
+}
+
+.contact-label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.contact-value {
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.contact-arrow {
+  width: 16px;
+  height: 16px;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  transition: transform var(--duration) var(--ease), color var(--duration) var(--ease);
+}
+
+.contact-card:hover .contact-arrow {
+  transform: translate(2px, -2px);
+  color: var(--text-primary);
+}
+
+/* Responsive contact grid */
+@media (max-width: 560px) {
+  .contact-section {
+    padding: 32px 20px 40px;
+  }
+
+  .contact-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── 16. Focus visible (accessibilité clavier) ───────── */
+:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.5);
+  outline-offset: 3px;
+  border-radius: var(--radius-xs);
+}
+
+/* ── 16. Responsive ──────────────────────────────────── */
+
+/* Tablette (768px) : grille 2 cols, légèrement compactée */
+@media (max-width: 900px) {
+  body {
+    padding: 16px 16px 100px;
+  }
+
+  :root {
+    --pad-card: 22px;
+    --gap: 12px;
+  }
+
+  .bento-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "hero   hero"
+      "status project"
+      "github github"
+      "blog   stats"
+      "about  about";
+  }
+
+  .card--hero {
+    min-height: 200px;
+  }
+}
+
+/* Mobile (480px) : une seule colonne */
+@media (max-width: 560px) {
+  body {
+    padding: 12px 12px 100px;
+  }
+
+  :root {
+    --pad-card: 20px;
+    --gap: 10px;
+  }
+
+  .bento-grid {
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "hero"
+      "status"
+      "project"
+      "github"
+      "blog"
+      "stats"
+      "about";
+  }
+
+  .hero-name {
+    font-size: 1.8rem;
+  }
+
+  .card__watermark {
+    font-size: 90px;
+  }
+
+  /* Navbar plus compacte */
+  .floating-nav {
+    bottom: 16px;
+    padding: 6px 10px;
+  }
+
+  .nav-item {
+    width: 36px;
+    height: 36px;
+  }
+
+  .nav-item svg {
+    width: 18px;
+    height: 18px;
+  }
+}

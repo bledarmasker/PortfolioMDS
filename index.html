@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- ✏️ MODIFIER : Titre de l'onglet du navigateur -->
+  <title>Maxence Da Silva — Portfolio</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="style.css" />
+  <!-- Police Inter (Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ════════════════════════════════════════
+       GRILLE BENTO PRINCIPALE
+  ════════════════════════════════════════ -->
+  <main class="bento-grid" role="main">
+
+    <!-- ── CARTE 1 : Introduction / Hero ─────────────────── -->
+    <article class="card card--hero" aria-label="Présentation">
+
+      <!-- Filigrane des initiales en arrière-plan -->
+      <!-- ✏️ MODIFIER : Remplace "MDS" par tes initiales -->
+      <span class="card__watermark" aria-hidden="true">MDS</span>
+
+      <header>
+        <!-- ✏️ MODIFIER : Ton titre de section -->
+        <p class="label">Dynamique · Curieux · Discipliné</p>
+
+        <!-- ✏️ MODIFIER : Ton nom + accroche principale -->
+        <h1 class="hero-name">Maxence Da Silva</h1>
+        <p class="hero-tagline">Double compétence Ingénierie INSA &amp; Business HYBRIA | Profil international &amp; Opérationnel.</p>
+      </header>
+    </article>
+
+    <!-- ── CARTE 2 : Statut de disponibilité ─────────────── -->
+    <article class="card card--status" aria-label="Disponibilité">
+      <header>
+        <div class="status-badge">
+          <span class="status-dot" aria-hidden="true"></span>
+          <p class="label">Disponible</p>
+        </div>
+        <!-- ✏️ MODIFIER : Titre + sous-titre de disponibilité -->
+        <h2 class="card-title">À la recherche d'une alternance</h2>
+        <p class="card-sub">Profil hybride motivé pour s'engager concrètement sur vos projets.</p>
+      </header>
+
+      <a href="contact.html" class="card-link" aria-label="Me contacter">
+        Me contacter
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </a>
+    </article>
+
+    <!-- ── CARTE 3 : Projets réalisés ────────────────────── -->
+    <article class="card card--project" aria-label="Projets réalisés">
+      <header>
+        <p class="label">Projets réalisés</p>
+        <h2 class="card-title">Mes réalisations</h2>
+      </header>
+
+      <a href="projets.html" class="card-link" aria-label="Voir tous les projets">
+        Voir tous les projets
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </a>
+    </article>
+
+    <!-- ── CARTE 4 : GitHub ───────────────────────────────── -->
+    <article class="card card--github" aria-label="Profil GitHub">
+      <p class="label">GitHub</p>
+
+      <!-- ✏️ MODIFIER : Lien vers ton profil GitHub -->
+      <a href="https://github.com/" class="github-profile" target="_blank" rel="noopener noreferrer" aria-label="Voir les repos GitHub">
+        <div class="github-avatar" aria-hidden="true">
+          <!-- ✏️ MODIFIER : Remplace "MDS" par tes initiales -->
+          MDS
+        </div>
+        <div class="github-info">
+          <!-- ✏️ MODIFIER : Ton Prénom Nom -->
+          <span class="github-name">Maxence Da Silva</span>
+          <span class="github-sub">Voir mes repos</span>
+        </div>
+        <!-- Icône GitHub -->
+        <svg class="github-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.531 1.032 1.531 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/>
+        </svg>
+      </a>
+    </article>
+
+    <!-- ── CARTE 5 : Blog ─────────────────────────────────── -->
+    <article class="card card--blog" aria-label="Blog">
+      <p class="label">Blog</p>
+      <!-- ✏️ MODIFIER : Titre et lien du dernier article -->
+      <h2 class="card-title">Derniers articles</h2>
+      <p class="card-sub">Réflexions sur le design, le code et la créativité.</p>
+      <a href="#blog" class="card-link" aria-label="Lire le blog">
+        Lire les articles
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </a>
+    </article>
+
+    <!-- ── CARTE 6 : Stats ────────────────────────────────── -->
+    <article class="card card--stats" aria-label="Statistiques">
+      <p class="label">Stats</p>
+      <!-- ✏️ MODIFIER : Tes chiffres clés -->
+      <ul class="stats-list">
+        <li class="stat-item">
+          <span class="stat-value">3+</span>
+          <span class="stat-label">Ans d'expérience</span>
+        </li>
+        <li class="stat-item">
+          <span class="stat-value">20+</span>
+          <span class="stat-label">Projets réalisés</span>
+        </li>
+        <li class="stat-item">
+          <span class="stat-value">∞</span>
+          <span class="stat-label">Lignes de code</span>
+        </li>
+      </ul>
+    </article>
+
+    <!-- ── CARTE 7 : À propos ─────────────────────────────── -->
+    <article class="card card--about" aria-label="À propos">
+      <p class="label">À propos</p>
+      <!-- ✏️ MODIFIER : Ton texte de présentation -->
+      <h2 class="card-title">Qui suis-je ?</h2>
+      <p class="card-body">
+        Passionné par la diversité, j'enchaîne les disciplines sportives pour cultiver
+        mon agilité mentale et physique. C'est ce goût du risque maîtrisé qui me définit :
+        j'aime plonger hors de ma zone de confort pour y trouver des solutions innovantes,
+        avec toujours la même soif de me dépasser.
+      </p>
+      <a href="about.html" class="card-link" aria-label="En savoir plus sur moi">
+        En savoir plus
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M7 17L17 7M17 7H7M17 7v10"/></svg>
+      </a>
+    </article>
+
+  </main><!-- /bento-grid -->
+
+
+  <!-- ════════════════════════════════════════
+       BARRE DE NAVIGATION FLOTTANTE
+  ════════════════════════════════════════ -->
+  <nav class="floating-nav" aria-label="Navigation principale">
+    <ul class="nav-list" role="list">
+
+      <!-- Accueil (actif) -->
+      <li>
+        <a href="#" class="nav-item nav-item--active" aria-label="Accueil" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 9.5L12 3l9 6.5V20a1 1 0 01-1 1H4a1 1 0 01-1-1V9.5z"/><path d="M9 21V12h6v9"/></svg>
+        </a>
+      </li>
+
+      <!-- Projets -->
+      <li>
+        <a href="#projets" class="nav-item" aria-label="Projets">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+        </a>
+      </li>
+
+      <!-- Blog -->
+      <li>
+        <a href="#blog" class="nav-item" aria-label="Blog">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg>
+        </a>
+      </li>
+
+      <!-- À propos -->
+      <li>
+        <a href="about.html" class="nav-item" aria-label="À propos">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.582-7 8-7s8 3 8 7"/></svg>
+        </a>
+      </li>
+
+      <!-- CV / Resume -->
+      <li>
+        <a href="#" class="nav-item" aria-label="Télécharger le CV">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="12" y1="12" x2="12" y2="18"/><polyline points="9 15 12 18 15 15"/></svg>
+        </a>
+      </li>
+
+      <!-- Contact -->
+      <li>
+        <a href="contact.html" class="nav-item" aria-label="Me contacter">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 7 10-7"/></svg>
+        </a>
+      </li>
+
+    </ul>
+
+    <!-- Sélecteur de langue -->
+    <!-- ✏️ MODIFIER : Adaptez les langues à vos besoins -->
+    <div class="lang-switcher">
+      <button class="lang-btn lang-btn--active" aria-pressed="true" aria-label="Langue française">FR</button>
+      <button class="lang-btn" aria-pressed="false" aria-label="English language">EN</button>
+    </div>
+  </nav>
+
+</body>
+</html>
